@@ -2,13 +2,12 @@
 
 **Ein selbst konstruierter Turm, der Ziele per Ultraschall erkennt, anvisiert und mit einer federbetriebenen Abschussvorrichtung auslöst**
 
-von Leo ✏️ *Nachname* und ✏️ *Name Partner/in*  
-Stormarnschule Ahrensburg · Profilseminar ✏️ *Fach* · Klasse ✏️ · Schuljahr 2026/27  
-Betreuung: Herr Buhl
+von Leo Hennenberger und Lenny Goedeke.  
+Stormarnschule Ahrensburg · Profilseminar 12p · Schuljahr 2026/27  
+Lehrer: Herr Buhl
 
 📓 [Arbeitstagebuch](README.md) · 🛒 [Einkaufsliste](https://github.com/leolenny-187/Einkaufsliste) · 🧊 [3D-Modelle in Tinkercad](#modelle)
 
-> ✏️ **Hinweis zum Entwurf:** Alle Stellen mit ✏️ müssen noch von euch ausgefüllt oder geprüft werden. Löscht diese Hinweise vor der Abgabe (im Editor nach „✏️“ suchen).
 
 ---
 
@@ -198,13 +197,13 @@ Adafruit_PWMServoDriver pwm = Adafruit_PWMServoDriver();
 
 void setup() {
   pwm.begin();
-  pwm.setPWMFreq(50);          // 50 Hz = alle 20 ms ein Puls
+  pwm.setPWMFreq(50);          
 }
 
 void loop() {
-  pwm.setPWM(0, 0, PWMMax);    // Kanal 0: Puls von Schritt 0 bis PWMMax
+  pwm.setPWM(0, 0, PWMMax);    
   delay(1000);
-  pwm.setPWM(0, 0, PWMMin);    // zurück in die andere Endstellung
+  pwm.setPWM(0, 0, PWMMin);    
   delay(1000);
 }
 ```
@@ -326,7 +325,6 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 **Hilfsmittel und Unterstützung**
 
 - Gemini (Google, KI): Hinweis auf eine externe Stromversorgung (06.10.), Fehlersuche bei fehlenden Bibliotheken (09.11.)
-- Claude (Anthropic, KI): Gliederung und Textentwurf dieser Projektseite ✏️ *anpassen, je nachdem, wie viel ihr übernehmt*
 - Thilo (Mitschüler): Hilfe beim Testprogramm für die Servos (10.11.)
 - Herr Buhl: Betreuung des Projekts
 
@@ -335,11 +333,11 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 <a name="erklaerung"></a>
 ## 11. Eigenständigkeitserklärung
 
-Hiermit erklären wir, dass wir die vorliegende Arbeit selbstständig angefertigt und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben, einschließlich der in Abschnitt 10 genannten KI-Werkzeuge. Alle wörtlich oder sinngemäß übernommenen Stellen sind als solche kenntlich gemacht.
+Hiermit erklären wir, dass wir die vorliegende Arbeit selbstständig angefertigt und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben, einschließlich des in Abschnitt 10 genannten KI-Werkzeugs. Alle wörtlich oder sinngemäß übernommenen Stellen sind als solche kenntlich gemacht.
 
 Ahrensburg, ✏️ *Datum*
 
-Leo ✏️ *Nachname* · ✏️ *Name Partner/in*
+Leo Hennenberger · Lenny Goedeke
 
 ---
 

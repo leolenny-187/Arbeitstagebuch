@@ -42,8 +42,8 @@ Dafür haben wir uns folgende Ziele gesetzt:
 - **Ausrichtung:** Das Abschussrohr sitzt auf zwei weiteren Servos und dreht und neigt sich in Richtung des Ziels.
 - **Auslösen:** Ein fünfter Servo löst den gespannten Zugbolzen aus. Das Nachladen geschieht von Hand.
 - **Eigene Konstruktion:** Stativ und Abschussvorrichtung haben wir selbst in Tinkercad modelliert und 3D-drucken lassen.
+- **Motivation:** Wir wollten ein interessantes, leicht herausforderndes, aber dennoch machbares Projekt machen und dafür hat sich der Holzblockvernichter 3000 sehr gut angeboten.
 
-> ✏️ **Motivation:** Warum habt ihr euch für genau dieses Projekt entschieden? 2–4 Sätze in euren eigenen Worten (das Vorwort im Tagebuch ist dafür zu ironisch).
 
 ---
 
@@ -58,9 +58,7 @@ Der Arduino Uno ist ein Mikrocontroller-Board, das Sensoren auslesen und Motoren
 <a name="ultraschall"></a>
 ### Ultraschallsensor
 
-> ✏️ Genaue Typbezeichnung prüfen (auf dem Foto sieht der Sensor aus wie ein HC-SR04).
-
-Der Ultraschallsensor sendet einen kurzen, für Menschen unhörbaren Schallimpuls aus und misst, wie lange es dauert, bis das Echo zurückkommt. Weil der Schall den Weg hin und zurück zurücklegt, gilt:
+Der **Ultraschallsensor (HC-SR04)** sendet einen kurzen, für Menschen unhörbaren Schallimpuls aus und misst, wie lange es dauert, bis das Echo zurückkommt. Weil der Schall den Weg hin und zurück zurücklegt, gilt:
 
 **Abstand = Laufzeit × Schallgeschwindigkeit ÷ 2** (Schallgeschwindigkeit ≈ 343 m/s)
 
@@ -83,9 +81,9 @@ Fünf Servos direkt am Arduino zu betreiben, wäre unübersichtlich, und das Boa
 | Mini-Servo (Reely) | 5 | 2× Radar, 2× Ausrichtung, 1× Auslöser |
 | Servotreiber PCA9685 (16 Kanäle) | 1 | Ansteuerung der Servos |
 | Breadboard und Steckkabel | 1 Set | Verkabelung und Stromverteilung |
-| Netzteil (USB-C, 15 W) | 1 | Stromversorgung ✏️ *prüfen, ob ihr das am Ende nutzt* |
+| Netzteil | 1 | Stromversorgung |
 | Feder (M140) | 1 | Antrieb des Zugbolzens |
-| Airsoft-Kugeln | 1 Packung | Munition ✏️ *siehe Sicherheit* |
+| Airsoft-Kugeln | 1 Packung | Munition |
 | 3D-Druckteile (Stativ, Federrohr, Lauf, Zugbolzen) | – | eigene Konstruktion |
 
 Gesamtkosten laut [Einkaufsliste](https://github.com/leolenny-187/Einkaufsliste): **98,78 €** zuzüglich Versand und Verbrauchsmaterial (Lötzinn, Filament).
@@ -98,7 +96,7 @@ Gesamtkosten laut [Einkaufsliste](https://github.com/leolenny-187/Einkaufsliste)
 <a name="stativ"></a>
 ### Stativ und Radar
 
-Das Stativ trägt alle beweglichen Teile. Vorne sitzt das Radar, dahinter die Abschussvorrichtung, darunter Arduino und Breadboard. ✏️ *Prüfen, ob das am Ende so umgesetzt ist.* Bevor wir das Stativ konstruieren konnten, haben wir alle Bauteile ausgemessen, weil nicht bei jedem Produkt die Maße angegeben waren.
+Das Stativ trägt alle beweglichen Teile. Vorne sitzt das Radar, dahinter die Abschussvorrichtung, darunter Arduino und Breadboard. Bevor wir das Stativ konstruieren konnten, haben wir alle Bauteile ausgemessen, weil nicht bei jedem Produkt die Maße angegeben waren.
 
 <p align="center">
   <img src="Skizze%20Servostativ.JPG" width="380" alt="Skizze des Servostativs">
@@ -120,11 +118,9 @@ Sie besteht aus drei Teilen:
 
 - **Federrohr:** vorne offen, damit Feder und Zugbolzen eingesetzt werden können; hinten mit einer kleinen Öffnung für den Zugbolzen.
 - **Kugellauf:** wird über ein Gewinde mit dem Federrohr verschraubt. Die Wand ist verstärkt, und am Anfang verengt sich der Lauf leicht, damit die Kugel nicht ins Federrohr fällt.
-- **Zugbolzen:** eine lange Stange mit einer Platte, die gegen die Feder drückt. Der Haltering am Ende ist ein eigenes Teil und wird nachträglich angeklebt, weil sich der Bolzen sonst nicht einsetzen ließe.
+- **Zugbolzen:** eine lange Stange mit Einkerbung und einer Platte, die gegen die Feder drückt. Der Haltering am Ende ist ein eigenes Teil und wird nachträglich angeklebt, weil sich der Bolzen sonst nicht einsetzen ließe.
 
-Am Federrohr ist ein Servo befestigt. Er zieht an einem Band, das durch eine Öse läuft, und löst so den gespannten Zugbolzen aus.
-
-> ✏️ Kurz ergänzen: Wie wird der Bolzen im gespannten Zustand gehalten (Einkerbung am Zugstab?) und wie wird nachgeladen?
+Am Federrohr ist ein Servo befestigt. Er zieht die Stange mit einem Seil dann hoch, sodass die Einkerbung sich von dem Federrohr "trennt" und nach vorne schnallt.
 
 <p align="center">
   <img src="Skizze%20Abschussvorrichtung.JPG" width="380" alt="Skizze der Abschussvorrichtung">
@@ -149,17 +145,16 @@ Der Arduino ist über I²C mit dem Servotreiber verbunden, der Ultraschallsensor
 
 <p align="center"><img src="Arduino%2C%20Konstruktion.jpg" width="420" alt="Verkabelung von Arduino, Servotreiber, Ultraschallsensor und Servos"></p>
 
-> ✏️ Belegung ergänzen:
 >
 > | Kanal am Servotreiber | Servo |
 > |---|---|
-> | 0 | ✏️ (z. B. Radar horizontal) |
-> | 3 | ✏️ |
-> | 4 | ✏️ |
-> | 8 | ✏️ |
-> | 12 | ✏️ |
+> | 0 | Radar horizontal schwenken |
+> | 3 | Radar vertikal |
+> | 4 | Abschussrohr horizontal |
+> | 8 | Abschussrohr vertikal |
+> | 12 | Auslösemechanismus |
 >
-> Ultraschallsensor: Trigger an Pin ✏️, Echo an Pin ✏️
+> Ultraschallsensor: Trigger an Pin 2, Echo an Pin 3.
 
 ---
 
@@ -179,7 +174,6 @@ Der Arduino ist über I²C mit dem Servotreiber verbunden, der Ultraschallsensor
 
 In einer ersten Version ist das Radar nur hin und her geschwenkt. Das ging zu schnell und deckte zu wenig Fläche ab. Deshalb haben wir auf ein Rastermuster umgestellt ([Code V.1](https://www.tinkercad.com/things/6cCxLtADrxH-copy-of-teste-sensor-ultrasonico-com-arduino?sharecode=GStRBQ74BIcbX4-T6Mb-Vi9VKJh6cnIx3r_jOukdXG0) → [Code V.2](https://www.tinkercad.com/things/kfD2lUZCuma-prototyp-v2?sharecode=GflsDG5z5VPuCBLRWIp8QnSqiAQiQjTzSRdLLpiYVRM)).
 
-> ✏️ Prüfen, ob die Schritte so stimmen, und kurz beschreiben, wie das Rastermuster genau aussieht.
 
 <a name="kalibrierung"></a>
 ### Kalibrierung der Servos
@@ -246,7 +240,7 @@ Ein Wert von 95 entspricht also einer Pulslänge von etwa 0,46 ms, ein Wert von 
 | 27.10.–03.11. | Echte Hardware | Servotreiber eingebaut, Code in die Arduino IDE übertragen, erste Druckteile |
 | 09.11.–24.11. | Kalibrierung | Bibliotheken ergänzt, PWM-Werte aller Servos gemessen, Montage geplant |
 | 30.11. | Zusammenbau | Druckteile erhalten, Stativ verklebt |
-| 07.12. | Vorführung | ✏️ |
+| 07.12.–08.12. | Finalisierung | Projektseite und zusammenbauen der ganzen Teile |
 
 Alle Details stehen in unserem [Arbeitstagebuch](README.md).
 
@@ -281,9 +275,8 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 > ✏️ Tragt hier ein, welche Maßnahmen ihr **tatsächlich** umsetzt, und sprecht sie mit Herrn Buhl ab. Zum Beispiel:
 >
 > - Schutzbrille für alle Anwesenden bei Tests und Vorführung
-> - Kugeln: Laut Einkaufsliste nutzt ihr Stahlkugeln. Die prallen von harten Flächen stark ab. Für die Vorführung sind Kunststoff-BBs deutlich sicherer.
+> - Kugeln: Laut Einkaufsliste nutzt ihr Stahlkugeln. Die prallen von harten Flächen stark ab. Deshalb Plane im Hintergrund aufhängen
 > - Testbereich abgrenzen, Ziel vor einem Kugelfang (z. B. Karton mit Stoff) aufstellen, niemand im Erfassungsbereich
-> - Auslöser-Servo nur bei aktiver Freigabe ansteuern (z. B. Schalter), sonst Strom trennen
 
 ---
 
@@ -320,7 +313,6 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 - [Fritzing-Schaltplan Arduino mit Servotreiber](https://www.pngegg.com/vi/png-pkema) (Orientierung für die Verkabelung)
 - Adafruit: [PWM Servo Driver Library](https://github.com/adafruit/Adafruit-PWM-Servo-Driver-Library)
 - [Tinkercad](https://www.tinkercad.com) (3D-Modellierung und Schaltungssimulation)
-- ✏️ weitere Quellen (Datenblätter, Tutorials, Videos …)
 
 **Hilfsmittel und Unterstützung**
 

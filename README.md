@@ -28,6 +28,7 @@
 - [Projekttag Nr.24 (23.11.2026)](#projekttag-nr-24-23112026)
 - [Projekttag Nr.25 (24.11.2026)](#projekttag-nr-25-24112026)
 - [Projekttag Nr.26 (30.11.2026)](#projekttag-nr-26-30112026)
+- [Projekttag Nr.27 (07.12.2026)](#projekttag-nr-27-07122026)
 
 # *Vorwort*
 Zum Beginn der Projektfindung war uns beiden klar, dass wir nichts kleingemuetiges anfangen, daher haben wir uns fuer etwas revolutionaeres entschieden und zwar fuer den Holzblockvernichter 3000. Dieser ist nicht nur zur Eliminierung von Holzbloecken zustaendig, sondern bringt auch die Erleuchtung fuer Gottesfuerchtige, daher ist es fuer jedes freie Wesen nicht nur empfehlenswert dies zu unterstuetzen, sondern eine hoehere Aufgabe, alle Geluesste diesem unterzuordnen.
@@ -142,3 +143,6 @@ Zum Beginn des Tages haben wir zu Projekttag Nr. 21 den Screenshot von dem Code 
 
 # *Projekttag Nr. 26* (30.11.2026)
 Heute haben wir unsere 3D-Druck Teile bekommen. Im vorhinein dachten wir, dass wir wegen den Kabeln der Servos in den Servohalterungen einen Schlitz schleifen muessten. Doch es ist uns aufgefallen, dass die Servos eine Kabelfuehrung haben, wodurch wir nicht schleifen muessen. Dadurch wird das Kabel unter den Servo gefuehrt, wodurch dieser leicht angehoben wird und dieser dann eventuell nicht gerade aufliegt. Wir hoffen, dass dies spaeter keine negativen Folgen nach sich ziehen wird. Außerdem ist uns leider auch aufgefallen, dass ein Teil fehlte. Trotzdem haben wir das Stativ verklebt, da bei dem Druck die Verbindung zwischen Grundplatte und dem groeßeren Stativ nicht optimal war. Die restlichen Teile sind ohne Mängel gedruckt wurden und sind bereit zur Verarbeitung in den naechsten Tagen, um unsere Revolution voran zu bringen. 
+
+# *Projekttag Nr. 27* (07.12.2026)
+An dem heutigen Tage haben wir unsere Projektseite entworfen, um dieses Meisterprojekt auf die Abgabe vorzubereiten. Gibt noch ein paar Stellen die wir ueberarbeiten muessen, aber im großen und ganzen sieht die Projektseite schon ganz gut aus.

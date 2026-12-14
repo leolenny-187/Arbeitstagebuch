@@ -29,7 +29,7 @@
 - [Projekttag Nr.25 (24.11.2026)](#projekttag-nr-25-24112026)
 - [Projekttag Nr.26 (30.11.2026)](#projekttag-nr-26-30112026)
 - [Projekttag Nr.27 (07.12.2026)](#projekttag-nr-27-07122026)
-- [Projekttag Nr.29 (14.12.2026)](#projekttag-nr-28-14122026)
+- [Projekttag Nr.29 (14.12.2026)](#projekttag-nr-29-14122026)
 
 # *Vorwort*
 Zum Beginn der Projektfindung war uns beiden klar, dass wir nichts kleingemuetiges anfangen, daher haben wir uns fuer etwas revolutionaeres entschieden und zwar fuer den Holzblockvernichter 3000. Dieser ist nicht nur zur Eliminierung von Holzbloecken zustaendig, sondern bringt auch die Erleuchtung fuer Gottesfuerchtige, daher ist es fuer jedes freie Wesen nicht nur empfehlenswert dies zu unterstuetzen, sondern eine hoehere Aufgabe, alle Geluesste diesem unterzuordnen.

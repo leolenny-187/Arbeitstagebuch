@@ -207,9 +207,9 @@ Das Programm lässt den Servo an Kanal 0 jede Sekunde zwischen beiden Endstellun
 | Kanal | PWMMin | PWMMax | Differenz |
 |---|---|---|---|
 | 0 | 95 | 565 | 470 |
-| 3 | 95 | 570 | 475 |
+| 3 | 100 | 570 | 470 |
 | 4 | 95 | 565 | 470 |
-| 8 | 100 | 570 | 470 |
+| 8 | 95 | 570 | 475 |
 | 12 | 105 | 575 | 470 |
 
 Ein Wert von 95 entspricht also einer Pulslänge von etwa 0,46 ms, ein Wert von 565 etwa 2,76 ms. Weil die Differenz bei allen Servos fast gleich ist, mussten wir die Belegung nicht ändern. Die Werte haben wir anschließend in unser Hauptprogramm übernommen. Dabei haben wir außerdem die Radarschwenkung erweitert, die Grundstellung angepasst und den Auslöser überarbeitet.
@@ -217,7 +217,7 @@ Ein Wert von 95 entspricht also einer Pulslänge von etwa 0,46 ms, ein Wert von 
 <a name="hauptprogramm"></a>
 ### Hauptprogramm
 
-> ✏️ **Wichtig:** Ladet euren finalen Sketch als Datei in dieses Repository hoch (z. B. `holzblockvernichter.ino`) und verlinkt ihn hier. Erklärt dann wie oben 2–4 zentrale Stellen mit kurzen Code-Ausschnitten:
+> ![Holzblockvernichter.ino](holzblockvernichter.ino)
 >
 > - Abstandsmessung mit dem Ultraschallsensor
 > - das Rastermuster der Radar-Servos

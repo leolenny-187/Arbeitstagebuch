@@ -326,7 +326,7 @@ Im Großen und Ganzen sind wir aber dennoch zufrieden mit unserer Projektwahl, d
 
 Hiermit erklären wir, dass wir die vorliegende Arbeit selbstständig angefertigt und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben, einschließlich der in Abschnitt 10 genannten KI-Werkzeuge. Alle wörtlich oder sinngemäß übernommenen Stellen sind als solche kenntlich gemacht.
 
-Ahrensburg, 08.12.2026
+Ahrensburg, 15.12.2026
 
 Leo Hennenberger · Lenny Goedeke
 

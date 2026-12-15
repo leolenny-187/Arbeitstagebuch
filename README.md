@@ -29,7 +29,9 @@
 - [Projekttag Nr.25 (24.11.2026)](#projekttag-nr-25-24112026)
 - [Projekttag Nr.26 (30.11.2026)](#projekttag-nr-26-30112026)
 - [Projekttag Nr.27 (07.12.2026)](#projekttag-nr-27-07122026)
+- [Projekttag Nr.28 (08.12.2026)](#projekttag-nr-28-08122026)
 - [Projekttag Nr.29 (14.12.2026)](#projekttag-nr-29-14122026)
+- [Projekttag Nr.30 (15.12.2026)](#projekttag-nr-30-15122026)
 
 # *Vorwort*
 Zum Beginn der Projektfindung war uns beiden klar, dass wir nichts kleingemuetiges anfangen, daher haben wir uns fuer etwas revolutionaeres entschieden und zwar fuer den Holzblockvernichter 3000. Dieser ist nicht nur zur Eliminierung von Holzbloecken zustaendig, sondern bringt auch die Erleuchtung fuer Gottesfuerchtige, daher ist es fuer jedes freie Wesen nicht nur empfehlenswert dies zu unterstuetzen, sondern eine hoehere Aufgabe, alle Geluesste diesem unterzuordnen.
@@ -148,5 +150,12 @@ Heute haben wir unsere 3D-Druck Teile bekommen. Im vorhinein dachten wir, dass w
 # *Projekttag Nr. 27* (07.12.2026)
 An dem heutigen Tage haben wir unsere Projektseite entworfen, um dieses Meisterprojekt auf die Abgabe vorzubereiten. Gibt noch ein paar Stellen die wir ueberarbeiten muessen, aber im großen und ganzen sieht die Projektseite schon ganz gut aus.
 
+# *Projekttag Nr. 27* (08.12.2026)
+Heute war ein herausfordernder Tag. Waehrend der Herr Goedeke sich mit dem Basteln und verkleben der Teile versucht hat, hat der Herr Hennenberger die Projektseite ueberarbeitet.
+Nachdem er dies vollendet hat, hat er einen Teil der Servos schon an dem Stativ festgenagelt, was etwas herausfordernd war.
+
 # *Projekttag Nr. 29* (14.12.2026)
-Heute haben wir unser Projekt zusammengebaut, dabei hat es Gewichtstechnisch nicht gehalten. Daher werden wir vorerst nur den Code abgeben. 
+Heute haben wir unser Projekt final zusammengebaut und dabei hat es Gewichtstechnisch nicht gehalten. Daher werden wir vorerst nur den Code abgeben.
+
+# *Projekttag Nr. 30* (15.12.2026)
+Projektseite wurde final fuer Abgabe von zuhause aus ueberarbeitet, sowie der Code.

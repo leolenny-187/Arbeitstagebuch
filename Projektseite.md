@@ -83,7 +83,7 @@ Fünf Servos direkt am Arduino zu betreiben, wäre unübersichtlich, und das Boa
 | Breadboard und Steckkabel | 1 Set | Verkabelung und Stromverteilung |
 | Netzteil | 1 | Stromversorgung |
 | Feder (M140) | 1 | Antrieb des Zugbolzens |
-| Airsoft-Kugeln | 1 Packung | Munition |
+| Stahlkugeln | 1 Packung | Munition |
 | 3D-Druckteile (Stativ, Federrohr, Lauf, Zugbolzen) | – | eigene Konstruktion |
 
 Gesamtkosten laut [Einkaufsliste](https://github.com/leolenny-187/Einkaufsliste): **98,78 €** zuzüglich Versand und Verbrauchsmaterial (Lötzinn, Filament).
@@ -120,7 +120,7 @@ Sie besteht aus drei Teilen:
 - **Kugellauf:** wird über ein Gewinde mit dem Federrohr verschraubt. Die Wand ist verstärkt, und am Anfang verengt sich der Lauf leicht, damit die Kugel nicht ins Federrohr fällt.
 - **Zugbolzen:** eine lange Stange mit Einkerbung und einer Platte, die gegen die Feder drückt. Der Haltering am Ende ist ein eigenes Teil und wird nachträglich angeklebt, weil sich der Bolzen sonst nicht einsetzen ließe.
 
-Am Federrohr ist ein Servo befestigt. Er zieht die Stange mit einem Seil dann hoch, sodass die Einkerbung sich von dem Federrohr "trennt" und nach vorne schnallt.
+Am Federrohr ist ein Servo befestigt. Er zieht die Stange mit einer Schnur dann hoch, sodass die Einkerbung sich von dem Federrohr "trennt" und nach vorne schnellt.
 
 <p align="center">
   <img src="Skizze%20Abschussvorrichtung.JPG" width="380" alt="Skizze der Abschussvorrichtung">
@@ -169,7 +169,7 @@ Der Arduino ist über I²C mit dem Servotreiber verbunden, der Ultraschallsensor
 3. **Messen:** An jeder Position misst der Ultraschallsensor den Abstand.
 4. **Erkennen:** Ist der gemessene Abstand kleiner als 50 cm, gilt das als Ziel.
 5. **Ausrichten:** Die Servos des Abschussrohrs fahren auf die Winkel der Radar-Servos.
-6. **Auslösen:** Der Auslöser-Servo zieht am Band und löst den Zugbolzen.
+6. **Auslösen:** Der Auslöser-Servo zieht an der Schnur und löst den Zugbolzen.
 7. **Nachladen:** Die Vorrichtung wird von Hand neu gespannt und geladen, danach beginnt das Abtasten von vorn.
 
 In einer ersten Version ist das Radar nur hin und her geschwenkt. Das ging zu schnell und deckte zu wenig Fläche ab. Deshalb haben wir auf ein Rastermuster umgestellt ([Code V.1](https://www.tinkercad.com/things/6cCxLtADrxH-copy-of-teste-sensor-ultrasonico-com-arduino?sharecode=GStRBQ74BIcbX4-T6Mb-Vi9VKJh6cnIx3r_jOukdXG0) → [Code V.2](https://www.tinkercad.com/things/kfD2lUZCuma-prototyp-v2?sharecode=GflsDG5z5VPuCBLRWIp8QnSqiAQiQjTzSRdLLpiYVRM)).
@@ -202,7 +202,7 @@ void loop() {
 }
 ```
 
-Das Programm lässt den Servo an Kanal 0 jede Sekunde zwischen beiden Endstellungen hin- und herfahren. Für die anderen Servos haben wir den ersten Parameter von `setPWM` auf den jeweiligen Kanal geändert. ✏️ *Ergänzen: Woran habt ihr erkannt, dass ein Wert passt?*
+Das Programm lässt den Servo an Kanal 0 jede Sekunde zwischen beiden Endstellungen hin- und herfahren. Für die anderen Servos haben wir den ersten Parameter von `setPWM` auf den jeweiligen Kanal geändert. Dann haben wir die Werte schrittweise verändert: Ab einem bestimmten Wert hat sich der Servo nicht mehr weiterbewegt. Durch Ausprobieren haben wir so für jede Richtung den Grenzwert gefunden.
 
 | Kanal | PWMMin | PWMMax | Differenz |
 |---|---|---|---|
@@ -217,14 +217,15 @@ Ein Wert von 95 entspricht also einer Pulslänge von etwa 0,46 ms, ein Wert von 
 <a name="hauptprogramm"></a>
 ### Hauptprogramm
 
-> ![Holzblockvernichter.ino](holzblockvernichter.ino)
+> 📄 [holzblockvernichter.ino](holzblockvernichter.ino) enthält:
 >
-> - Abstandsmessung mit dem Ultraschallsensor
-> - das Rastermuster der Radar-Servos
-> - die Zielerkennung (Abstand < 50 cm) und die Übergabe der Winkel an das Abschussrohr
+> - die Abstandsmessung mit dem Ultraschallsensor
+> - das Rastermuster der Radar-Servos: 13 Schritte über etwa 180° in 8 Neigungsstufen
+> - die Grenzwerte PWMMin und PWMMax für jeden Servo einzeln, damit kein Servo gegen seinen Anschlag fährt
+> - die Zielerkennung (Abstand < 50 cm) und die Übergabe der Stellung an das Abschussrohr, umgerechnet auf die etwas anders kalibrierten Servos des Rohrs
 > - das Auslösen
 
-**Offener Punkt:** Das Abschussrohr sitzt nicht an genau derselben Stelle wie der Ultraschallsensor. Fährt es auf dieselben Winkel wie das Radar, zielt es deshalb leicht neben das Ziel. Diese Abstimmung zwischen Zielerkennung und Abschuss steht noch aus. ✏️ *Aktualisieren, falls ihr das inzwischen gelöst habt.*
+**Offener Punkt:** Das Abschussrohr sitzt nicht an genau derselben Stelle wie der Ultraschallsensor. Das Programm rechnet zwar die Stellung der Radar-Servos auf die Servos des Rohrs um, den räumlichen Abstand zwischen Sensor und Rohr berücksichtigt es aber noch nicht. Das Rohr zielt deshalb leicht neben das Ziel. Die jetzige Abgabe bezieht sich auf den Code; den Versatz gleichen wir aus, wenn der Turm nach den Weihnachtsferien vollständig aufgebaut und kalibriert ist.
 
 ---
 
@@ -260,10 +261,10 @@ Alle Details stehen in unserem [Arbeitstagebuch](README.md).
 | Das Radar scannte zu schnell und deckte zu wenig ab | Einfaches Hin- und Herschwenken | Rastermuster |
 | Der Servotreiber war nicht auffindbar | Lieferung | Abgewartet, am 02.11. eingebaut |
 | Zwei Fehlermeldungen beim Kompilieren | Zwei Bibliotheken waren nicht installiert | Bibliotheken installiert |
-| Servos können gegen ihren Anschlag fahren | Jeder Servo hat etwas andere Endwerte | PWMMin und PWMMax für jeden Servo gemessen |
+| Servos können gegen ihren Anschlag fahren | Jeder Servo hat etwas andere Endwerte | PWMMin und PWMMax für jeden Servo gemessen und im Programm für jeden Kanal einzeln hinterlegt |
 | Servokabel im 3D-Modell nicht eingeplant | – | Die Kabelführung der Servos genutzt; der Servo liegt dadurch leicht erhöht |
-| Ein Druckteil fehlte, die Verbindung von Grundplatte und Stativ war nicht optimal | Fehler beim Druck | Stativ verklebt; ✏️ *fehlendes Teil?* |
-| Abschussrohr und Sensor sitzen an verschiedenen Stellen | Bauweise | ✏️ *offen bzw. eure Lösung* |
+| Ein Druckteil fehlte, die Verbindung von Grundplatte und Stativ war nicht optimal | Fehler beim Druck | Vorerst mit Tesafilm zusammengeklebt; nach den Weihnachtsferien wollen wir einige Teile neu konstruieren und drucken |
+| Abschussrohr und Sensor sitzen an verschiedenen Stellen | Bauweise | Noch offen; wird nach dem vollständigen Aufbau ausgeglichen |
 
 ---
 
@@ -272,35 +273,32 @@ Alle Details stehen in unserem [Arbeitstagebuch](README.md).
 
 Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor dem Sensor befindet. Der Ultraschallsensor kann einen Holzblock nicht von einer Hand oder einem Gesicht unterscheiden. Für Projekt und Vorführung liegt eine Einverständniserklärung vor.
 
-> ✏️ Tragt hier ein, welche Maßnahmen ihr **tatsächlich** umsetzt, und sprecht sie mit Herrn Buhl ab. Zum Beispiel:
->
-> - Schutzbrille für alle Anwesenden bei Tests und Vorführung
-> - Kugeln: Laut Einkaufsliste nutzt ihr Stahlkugeln. Die prallen von harten Flächen stark ab. Deshalb Plane im Hintergrund aufhängen
-> - Testbereich abgrenzen, Ziel vor einem Kugelfang (z. B. Karton mit Stoff) aufstellen, niemand im Erfassungsbereich
+Deshalb gilt bei Tests und Vorführung:
+
+- Der Testbereich ist abgegrenzt. Solange der Turm eingeschaltet ist, hält sich niemand im Erfassungsbereich auf.
+- Hinter dem Ziel steht ein Kugelfang bzw. hängt eine Plane, weil unsere Stahlkugeln von harten Flächen stark abprallen.
 
 ---
 
 <a name="ergebnis"></a>
 ## 8. Ergebnis
 
-> ✏️ Was hat bei der Vorführung am 07.12.2026 funktioniert und was nicht?
->
-> - Erkennt das Radar die Holzblöcke zuverlässig? Bis zu welchem Abstand?
-> - Richtet sich das Rohr richtig aus? Wie viele Treffer bei wie vielen Versuchen?
-> - Foto des fertigen Turms und, wenn möglich, ein kurzes Video (Videodatei einfach per Drag-and-drop in den GitHub-Editor ziehen)
+Zur Teilabgabe ist der Turm noch nicht vollständig aufgebaut. Fertig sind:
+
+- das Hauptprogramm mit Rastersuche, Zielerkennung, Ausrichtung des Rohrs und Auslösen
+- die 3D-Modelle und die gedruckten Teile
+- die Kalibrierung aller fünf Servos
+
+Noch offen sind der vollständige Zusammenbau (die Verbindung zwischen Grundplatte und Stativ ist bisher nur provisorisch), der Test des Programms am fertigen Turm und der Ausgleich des Versatzes zwischen Sensor und Rohr. Daran arbeiten wir nach den Weihnachtsferien weiter.
 
 ---
 
 <a name="fazit"></a>
 ## 9. Fazit und Ausblick
 
-> ✏️ Dieser Teil muss komplett von euch kommen, denn er ist eure eigene Bewertung. Mögliche Leitfragen:
->
-> - Habt ihr eure Ziele aus der Einleitung erreicht? Welche ganz, welche teilweise?
-> - Was war schwieriger als gedacht (z. B. Maße der Prototypen, Lieferzeiten, Stromversorgung)?
-> - Was würdet ihr beim nächsten Mal anders machen (z. B. Kabel gleich im 3D-Modell einplanen)?
-> - Was habt ihr gelernt (3D-Modellierung, I²C, PWM, Teamarbeit, GitHub)?
-> - Was würdet ihr als Nächstes verbessern (z. B. den Versatz zwischen Sensor und Rohr ausgleichen)?
+Wir haben uns doch ein ziemlich schweres Projekt herausgesucht, wie sich jetzt am Ende herausstellt. Der Code und die 3D-Modellierung haben gut funktioniert, und jetzt am Ende fehlt einfach noch etwas Zeit. Da wir jetzt schon eine Teilabgabe machen müssen und nach den Ferien nicht mehr unter Zeitdruck sind, können wir uns nach den Ferien noch einmal mit der Modellierung der Teile befassen und alles optimieren und für den späteren Zusammenbau einfacher machen, da wir jetzt ungefähr wissen, was beim Zusammenbau nicht geklappt hat.
+
+Im Großen und Ganzen sind wir aber dennoch zufrieden mit unserer Projektwahl, da es nicht nur ein „1 Servo drehen und Schluss“-Projekt ist, sondern unsere Köpfe auch herausgefordert werden.
 
 ---
 
@@ -317,6 +315,7 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 **Hilfsmittel und Unterstützung**
 
 - Gemini (Google, KI): Hinweis auf eine externe Stromversorgung (06.10.), Fehlersuche bei fehlenden Bibliotheken (09.11.)
+- Claude (Anthropic, KI): Fehlersuche und Überarbeitung des Hauptprogramms
 - Thilo (Mitschüler): Hilfe beim Testprogramm für die Servos (10.11.)
 - Herr Buhl: Betreuung des Projekts
 
@@ -325,9 +324,9 @@ Der Turm löst automatisch aus, sobald sich *irgendetwas* näher als 50 cm vor d
 <a name="erklaerung"></a>
 ## 11. Eigenständigkeitserklärung
 
-Hiermit erklären wir, dass wir die vorliegende Arbeit selbstständig angefertigt und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben, einschließlich des in Abschnitt 10 genannten KI-Werkzeugs. Alle wörtlich oder sinngemäß übernommenen Stellen sind als solche kenntlich gemacht.
+Hiermit erklären wir, dass wir die vorliegende Arbeit selbstständig angefertigt und keine anderen als die angegebenen Quellen und Hilfsmittel benutzt haben, einschließlich der in Abschnitt 10 genannten KI-Werkzeuge. Alle wörtlich oder sinngemäß übernommenen Stellen sind als solche kenntlich gemacht.
 
-Ahrensburg, ✏️ *Datum*
+Ahrensburg, 08.12.2026
 
 Leo Hennenberger · Lenny Goedeke
 
